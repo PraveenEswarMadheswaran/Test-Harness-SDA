@@ -1,0 +1,19 @@
+# Keep the build context small and free of local artefacts / secrets.
+node_modules
+npm-debug.log*
+coverage
+tests
+k8s
+.git
+.gitignore
+.gitattributes
+.dockerignore
+.eslintrc.json
+.nvmrc
+.env
+.env.*
+.vscode
+.idea
+Dockerfile
+README.md
+*.md

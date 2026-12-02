@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskflow-api-config
+  labels:
+    app.kubernetes.io/name: taskflow-api
+    app.kubernetes.io/component: api
+data:
+  LOG_LEVEL: "info"
+  NODE_ENV: "production"

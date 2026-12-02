@@ -1,0 +1,38 @@
+{
+  "root": true,
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "extends": ["eslint:recommended"],
+  "ignorePatterns": ["node_modules/", "coverage/"],
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "no-console": "error",
+    "eqeqeq": ["error", "always"],
+    "prefer-const": "error",
+    "no-var": "error",
+    "curly": ["error", "multi-line"]
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.js"],
+      "env": { "jest": true }
+    },
+    {
+      "files": ["public/**/*.js"],
+      "env": { "browser": true, "node": false },
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          { "name": "localStorage", "message": "Keep the JWT in memory only." },
+          { "name": "sessionStorage", "message": "Keep the JWT in memory only." }
+        ]
+      }
+    }
+  ]
+}

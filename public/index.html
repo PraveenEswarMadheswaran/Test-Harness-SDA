@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>TaskFlow</h1>
+    <div class="health" aria-live="polite">
+      <span id="health-live" class="badge badge-pending">Liveness: checking…</span>
+      <span id="health-ready" class="badge badge-pending">Readiness: checking…</span>
+      <span id="health-checked" class="muted small"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- a. Account: register / login, or the current session -->
+    <section class="card" aria-labelledby="account-heading">
+      <h2 id="account-heading">Account</h2>
+
+      <div id="auth-forms" class="grid-2">
+        <!-- novalidate: let the API's own 400 validation messages show on the page. -->
+        <form id="register-form" novalidate>
+          <h3>Register</h3>
+          <label>Name <input name="name" autocomplete="name"></label>
+          <label>Email <input name="email" type="email" autocomplete="email"></label>
+          <label>Password <input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <button type="submit">Create account</button>
+        </form>
+
+        <form id="login-form" novalidate>
+          <h3>Log in</h3>
+          <label>Email <input name="email" type="email" autocomplete="username"></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+          <button type="submit">Log in</button>
+        </form>
+      </div>
+
+      <div id="session" class="session" hidden>
+        <span>Logged in as <strong id="session-user"></strong></span>
+        <button id="logout-button" type="button" class="secondary">Log out</button>
+      </div>
+
+      <p id="auth-message" class="message" role="status"></p>
+    </section>
+
+    <div class="grid-2 panels">
+      <!-- b. Projects -->
+      <section id="projects-section" class="card" aria-labelledby="projects-heading" hidden>
+        <div class="section-header">
+          <h2 id="projects-heading">Projects</h2>
+          <span id="project-count" class="muted small"></span>
+        </div>
+
+        <form id="project-form" class="inline-form" novalidate>
+          <input name="name" placeholder="Project name" aria-label="Project name">
+          <input name="description" placeholder="Description (optional)" aria-label="Project description">
+          <button type="submit">Add</button>
+        </form>
+
+        <p id="projects-message" class="message" role="status"></p>
+        <ul id="project-list" class="list"></ul>
+      </section>
+
+      <!-- c. Tasks for the selected project -->
+      <section id="tasks-section" class="card" aria-labelledby="tasks-heading" hidden>
+        <div class="section-header">
+          <h2 id="tasks-heading">Tasks</h2>
+          <span id="task-count" class="muted small"></span>
+        </div>
+
+        <form id="task-form" class="task-form" novalidate>
+          <input name="title" placeholder="Task title" aria-label="Task title">
+          <select name="priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input name="dueDate" type="date" aria-label="Due date">
+          <button type="submit">Add task</button>
+        </form>
+
+        <div class="filters">
+          <label>Status
+            <select id="filter-status">
+              <option value="">All</option>
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="filter-priority">
+              <option value="">All</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="tasks-message" class="message" role="status"></p>
+        <ul id="task-list" class="list"></ul>
+      </section>
+    </div>
+
+    <p id="logged-out-hint" class="muted center">Log in to see your projects and tasks.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
